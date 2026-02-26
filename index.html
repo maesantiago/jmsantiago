@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beauty Shop</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+    }
+
+    header {
+      background-color: #fcaeb4;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .burger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    nav {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e06673;
+    }
+
+    .auth-links {
+      color: white;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .auth-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    /* Carousel and content styles */
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transition: opacity 1s ease-in-out;
+      opacity: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide.text-only {
+      background-color: #fef2f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      color: yellow;
+      background-color: rgba(0, 0, 0, 0.4);
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .nav-arrow.left {
+      left: 10px;
+    }
+
+    .nav-arrow.right {
+      right: 10px;
+    }
+
+    .call-to-action {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      text-align: right;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 8px;
+      z-index: 20;
+    }
+
+    .call-to-action h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .call-to-action p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .call-to-action a {
+      padding: 10px 20px;
+      background-color: black;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .intro-text {
+      max-width: 600px;
+      padding: 40px;
+      background-color: white;
+      border: 2px solid #fcaeb4;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .intro-text h2 {
+      margin-top: 0;
+      font-size: 28px;
+      color: #e06673;
+    }
+
+    .intro-text p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    footer {
+      background-color: #fcaeb4;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    footer .col {
+      flex: 1 1 300px;
+      margin: 10px;
+    }
+
+    footer .col h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    footer .col p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer .icon i {
+      margin-right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .burger {
+        display: block;
+      }
+
+      nav {
+        width: 100%;
+        order: 3;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background-color: #fcaeb4;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .auth-links {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+        order: 4;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="burger" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </div>
+      <div class="logo">BEAUTY BAR</div>
+    </div>
+
+    <nav>
+      <ul id="mainMenu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="collection.html">Our Collection</a></li>
+        <li><a href="mission.html">Mission & Vision</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="blog.html">Fragrance Blog</a></li>
+        <li><a href="faqs.html">FAQs</a></li>
+        <li><a href="profile.html">Cosmetics Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="carousel-container">
+    <div class="slide active" style="background-image: url('slide1.jpg')">
+      <div class="call-to-action">
+        <h1>IMPECCABLE FOUNDATION</h1>
+        <p>Flawless skin, all day impeccable</p>
+        <a href="collection.html">SHOP NOW</a>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image: url('slide3.jpg')"></div>
+
+    <div class="slide text-only">
+      <div class="intro-text">
+        <h2>Welcome to Beauty Bar</h2>
+        <p>
+          Beauty Bar is your one-stop destination for high-quality cosmetics.
+          We believe in empowering confidence and enhancing natural beauty
+          through cruelty-free, dermatologist-approved formulas that work for
+          all skin types.
+        </p>
+      </div>
+    </div>
+
+    <button class="nav-arrow left" onclick="prevSlide()">&#10094;</button>
+    <button class="nav-arrow right" onclick="nextSlide()">&#10095;</button>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="col">
+        <h4>Visit Us</h4>
+        <p>
+          <br>SNS BLDG, Samsonville Subdivision, Aurea, Mabalacat, Pampanga <br>
+          Email: jhelindasantiago@gmail.com <br />
+          Phone: 09859316014
+        </p>
+      </div>
+      <div class="col">
+        <h4>Follow Us</h4>
+        <div class="icon">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+      <div class="col">
+        <h4>Opening Hours</h4>
+        <p>Mon - Fri: 10am - 8pm<br />Sat - Sun: 11am - 6pm</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) slide.classList.add('active');
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function toggleMenu() {
+      document.getElementById('mainMenu').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

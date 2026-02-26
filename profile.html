@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfumer Profile - Beauty Bar</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #fff0f2;
+      color: #333;
+    }
+
+    header {
+      background-color: #fcaeb4;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .burger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    nav {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e06673;
+    }
+
+    .auth-links {
+      color: white;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .auth-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .profile-container {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px 60px;
+      text-align: center;
+    }
+
+    .profile-image {
+      margin-bottom: 30px;
+    }
+
+    .profile-image img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #fcaeb4;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .profile-text h1 {
+      font-size: 36px;
+      color: #e06673;
+      margin-bottom: 10px;
+    }
+
+    .profile-text h3 {
+      font-size: 20px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .profile-text p {
+      line-height: 1.8;
+      font-size: 16px;
+      color: #555;
+    }
+
+    footer {
+      background-color: #fcaeb4;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    footer .col {
+      flex: 1 1 300px;
+      margin: 10px;
+    }
+
+    footer .col h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    footer .col p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer .icon i {
+      margin-right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .burger {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background-color: #fcaeb4;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .auth-links {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="burger" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </div>
+      <div class="logo">BEAUTY BAR</div>
+    </div>
+
+    <nav>
+      <ul id="mainMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="collection.html">Our Collection</a></li>
+        <li><a href="mission.html">Mission & Vision</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="blog.html">Fragrance Blog</a></li>
+        <li><a href="faqs.html">FAQs</a></li>
+        <li><a href="profile.html" class="active">Cosmetics Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-image">
+      <img src="images.jpg" alt="Perfumer Photo" />
+    </div>
+    <div class="profile-text">
+      <h1>Jhelinda Mae A. Santiago</h1>
+      <h3>Founder & Master Cosmetics</h3>
+      <p>
+        Mae has been blending fragrance oils for over a decade, inspired by the soft floral breezes of the Mediterranean and the lush botanicals of the Philippines. Her journey began in Paris, studying under master perfumers and perfecting the craft of scent layering.
+      </p>
+      <p>
+        With a deep passion for natural essences and sustainable beauty, she founded <strong>Beauty Bar</strong> to bring artisanal, cruelty-free, and emotion-evoking fragrances to every Filipina. Each blend is a story, a feeling, a memory — bottled for your senses.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="col">
+        <h4>Visit Us</h4>
+        <p>
+          <br> SNS BLDG, Samsonville Subdivision, Aurea, Mabalacat, Pampanga<br />
+           Email: jhelindasantiago@gmail.com <br>
+          Phone: 09859316014
+        </p>
+        </p>
+      </div>
+      <div class="col">
+        <h4>Follow Us</h4>
+        <div class="icon">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+      <div class="col">
+        <h4>Opening Hours</h4>
+        <p>Mon - Fri: 10am - 8pm<br />Sat - Sun: 11am - 6pm</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mainMenu').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

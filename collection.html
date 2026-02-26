@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Collection - Beauty Bar</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #fff6f8;
+      color: #333;
+    }
+
+    header {
+      background-color: #fcaeb4;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .burger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      order: 1;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+      order: 2;
+      margin-left: 10px;
+    }
+
+    nav {
+      flex: 1;
+      order: 3;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e06673;
+    }
+
+    .auth-links {
+      color: white;
+      font-size: 0.9rem;
+      order: 4;
+      width: 100%;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .auth-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    /* Responsive menu */
+    @media (max-width: 768px) {
+      .burger {
+        display: block;
+      }
+
+      nav {
+        order: 5;
+        flex: 100%;
+        width: 100%;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background-color: #fcaeb4;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .auth-links {
+        width: 100%;
+        margin-top: 10px;
+        order: 6;
+        text-align: center;
+      }
+    }
+
+    /* Products grid */
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      color: #e06673;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgb(252 174 180 / 0.4);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+
+    .product-card img {
+      max-width: 150px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #e06673;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+      min-height: 40px;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: #f76c6c;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      background-color: #f76c6c;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #e06673;
+    }
+
+    /* Footer styles */
+    footer {
+      background-color: #fcaeb4;
+      color: white;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-container .col {
+      flex: 1 1 250px;
+      min-width: 220px;
+    }
+
+    .footer-container h4 {
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: white;
+      border-bottom: 2px solid white;
+      padding-bottom: 5px;
+    }
+
+    .footer-container p {
+      line-height: 1.5;
+      font-size: 14px;
+      color: #fff3f6;
+      margin: 0;
+    }
+
+    .footer-container .icon i {
+      font-size: 20px;
+      margin-right: 15px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      color: white;
+    }
+
+    .footer-container .icon i:hover {
+      color: #e06673;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-container .col {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Modal styles */
+    #buyModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #buyModal > div {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    #buyModal span.close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      cursor: pointer;
+      font-size: 24px;
+      font-weight: bold;
+      color: #666;
+    }
+
+    #buyModal h3 {
+      color: #e06673;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    #buyModal p {
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: #444;
+    }
+
+    #paymentMethod {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    #extraInput input {
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+
+    #confirmBtn {
+      background-color: #f76c6c;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.3s ease;
+    }
+
+    #confirmBtn:hover {
+      background-color: #e06673;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="burger" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="logo">BEAUTY BAR</div>
+
+    <nav>
+      <ul id="mainMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="collection.html" class="active">Our Collection</a></li>
+        <li><a href="mission.html">Mission & Vision</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="blog.html">Fragrance Blog</a></li>
+        <li><a href="faqs.html">FAQs</a></li>
+        <li><a href="profile.html">Cosmetics Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Our Collection</h1>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="product1.jpg" alt="Skincare" />
+        <div class="product-name">Skincare</div>
+        <div class="product-desc">Do not hesitate to invest in your skin, it is going to talk for you for a very long time..</div>
+        <div class="product-price">₱499</div>
+        <a href="#" class="btn" onclick="showModal('Skincare')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="product2.jpg" alt="Make Up Showcase" />
+        <div class="product-name">Make Up Showcase</div>
+        <div class="product-desc">Be your own kind of beautiful..</div>
+        <div class="product-price">₱899</div>
+        <a href="#" class="btn" onclick="showModal('Make Up Showcase')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="product3.jpg" alt="Beauty Prods" />
+        <div class="product-name">Beauty Prods</div>
+        <div class="product-desc">Adds a natural flush of color to your cheeks.</div>
+        <div class="product-price">₱399</div>
+        <a href="#" class="btn" onclick="showModal('Beauty Prods')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="product4.jpg" alt="Cosmetics Shelf" />
+        <div class="product-name">Cosmetics Shelf</div>
+        <div class="product-desc">Preps skin for flawless makeup application.</div>
+        <div class="product-price">₱699</div>
+        <a href="#" class="btn" onclick="showModal('Cosmetics Shelf')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="product5.jpg" alt="Skincare Line" />
+        <div class="product-name">Skincare Line</div>
+        <div class="product-desc">Perfect shades for a dramatic eye look.</div>
+        <div class="product-price">₱1,299</div>
+        <a href="#" class="btn" onclick="showModal('Skincare Line')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="product6.jpg" alt="Natural" />
+        <div class="product-name">Natural</div>
+        <div class="product-desc">Keeps makeup fresh all day long.</div>
+        <div class="product-price">₱499</div>
+        <a href="#" class="btn" onclick="showModal('Natural')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="product7.jpg" alt="Nourishing Night Cream" />
+        <div class="product-name">Nourishing Night Cream</div>
+        <div class="product-desc">Rejuvenates skin while you sleep.</div>
+        <div class="product-price">₱1,199</div>
+        <a href="#" class="btn" onclick="showModal('Nourishing Night Cream')">Buy Now</a>
+      </div>
+
+      <div class="product-card">
+        <img src="product8.jpg" alt="Classic Red Lipstick" />
+        <div class="product-name">Classic Red Lipstick</div>
+        <div class="product-desc">Bold, vibrant red for timeless beauty.</div>
+        <div class="product-price">₱499</div>
+        <a href="#" class="btn" onclick="showModal('Classic Red Lipstick')">Buy Now</a>
+      </div>
+       <div class="product-card">
+        <img src="product9.jpg" alt="Concealer" />
+        <div class="product-name">Concealer</div>
+        <div class="product-desc">From tired to fresh in one swipe</div>
+        <div class="product-price">₱250</div>
+        <a href="#" class="btn" onclick="showModal('Concealer')">Buy Now</a>
+      </div>
+       <div class="product-card">
+        <img src="product10.jpg" alt="Mascara" />
+        <div class="product-name">Mascara</div>
+        <div class="product-desc">Long lashes, clearer dreams</div>
+        <div class="product-price">₱150</div>
+        <a href="#" class="btn" onclick="showModal('Mascara')">Buy Now</a>
+      </div>
+       <div class="product-card">
+        <img src="product11.jpg" alt="Lip Liner" />
+        <div class="product-name">Lip Liner</div>
+        <div class="product-desc">Before the lipstick, there’s the strategy</div>
+        <div class="product-price">₱126</div>
+        <a href="#" class="btn" onclick="showModal('Lip Liner')">Buy Now</a>
+      </div>
+      <div class="product-card">
+        <img src="product12.jpg" alt="Brushes" />
+        <div class="product-name">Brushes</div>
+        <div class="product-desc">Good brushes, better results</div>
+        <div class="product-price">₱200</div>
+        <a href="#" class="btn" onclick="showModal('Brushes')">Buy Now</a>
+      </div>
+      <div class="product-card">
+        <img src="product13.jpg" alt="Sponge" />
+        <div class="product-name">Sponge</div>
+        <div class="product-desc">Bounce it, blend it, glow it</div>
+        <div class="product-price">₱100</div>
+        <a href="#" class="btn" onclick="showModal('Sponge')">Buy Now</a>
+      </div>
+       <div class="product-card">
+        <img src="product14.jpg" alt="Sponge" />
+        <div class="product-name">Sponge</div>
+        <div class="product-desc">Bounce it, blend it, glow it</div>
+        <div class="product-price">₱100</div>
+        <a href="#" class="btn" onclick="showModal('Sponge')">Buy Now</a>
+      </div>
+       <div class="product-card">
+        <img src="product15.jpg" alt="Primer" />
+        <div class="product-name">Primer</div>
+        <div class="product-desc">Good makeup starts with a great base</div>
+        <div class="product-price">₱300</div>
+        <a href="#" class="btn" onclick="showModal('Primer')">Buy Now</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="buyModal">
+    <div>
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3>Confirm Purchase</h3>
+      <p id="productTitle"></p>
+      <p>Please choose a payment method:</p>
+      <select id="paymentMethod">
+        <option value="">-- Select Payment Method --</option>
+        <option value="cod">Cash on Delivery</option>
+        <option value="paymaya">PayMaya</option>
+        <option value="gcash">GCash</option>
+      </select>
+      <div id="extraInput"></div>
+      <button id="confirmBtn" onclick="submitOrder()">Confirm Order</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="col">
+        <h4>About Beauty Bar</h4>
+        <p>Beauty Bar is your ultimate destination for high-quality cosmetics made from natural ingredients, tailored for the modern individual.</p>
+      </div>
+      <div class="col">
+        <h4>Contact Us</h4>
+        <p>Email: jhelindasantiago@gmail.com</p>  
+        <p>Phone: 09859316014</p>
+        <p>Address: SNS BLDG, Samsonville Subdivision, Aurea, Mabalacat, Pampanga</p>
+      </div>
+      <div class="col">
+        <h4>Follow Us</h4>
+        <div class="icon">
+          <i class="fab fa-facebook-f" title="Facebook"></i>
+          <i class="fab fa-twitter" title="Twitter"></i>
+          <i class="fab fa-instagram" title="Instagram"></i>
+          <i class="fab fa-youtube" title="YouTube"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Burger menu toggle for mobile
+    function toggleMenu() {
+      const menu = document.getElementById("mainMenu");
+      menu.classList.toggle("show");
+    }
+
+    // Modal controls
+    const modal = document.getElementById("buyModal");
+    const paymentSelect = document.getElementById("paymentMethod");
+    const extraInput = document.getElementById("extraInput");
+    const productTitle = document.getElementById("productTitle");
+
+    function showModal(productName) {
+      modal.style.display = "flex";
+      productTitle.textContent = `Product: ${productName}`;
+      paymentSelect.value = "";
+      extraInput.innerHTML = "";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    paymentSelect.addEventListener("change", function () {
+      const value = this.value;
+      if (value === "cod") {
+        extraInput.innerHTML = '<input type="text" id="addressInput" placeholder="Enter your delivery address" />';
+      } else if (value === "paymaya") {
+        extraInput.innerHTML = '<p>PayMaya Number: <strong>09559907239</strong></p>';
+      } else if (value === "gcash") {
+        extraInput.innerHTML = '<p>GCash Number: <strong>09559907239</strong></p>';
+      } else {
+        extraInput.innerHTML = "";
+      }
+    });
+
+    function submitOrder() {
+      const paymentMethod = paymentSelect.value;
+      if (!paymentMethod) {
+        alert("Please select a payment method.");
+        return;
+      }
+      if (paymentMethod === "cod") {
+        const address = document.getElementById("addressInput")?.value.trim();
+        if (!address) {
+          alert("Please enter your delivery address for Cash on Delivery.");
+          return;
+        }
+      }
+      alert("Thank you! Your order has been submitted.");
+      closeModal();
+    }
+
+    // Close modal if clicking outside content area
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+  </script>
+</body>
+</html>

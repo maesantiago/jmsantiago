@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Beauty Bar</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #fff6f8;
+      color: #333;
+    }
+
+    header {
+      background-color: #fcaeb4;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .burger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      order: 1;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+      order: 2;
+      margin-left: 10px;
+    }
+
+    nav {
+      flex: 1;
+      order: 3;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e06673;
+    }
+
+    .auth-links {
+      color: white;
+      font-size: 0.9rem;
+      order: 4;
+      width: 100%;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .auth-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    /* Responsive menu */
+    @media (max-width: 768px) {
+      .burger {
+        display: block;
+      }
+
+      nav {
+        order: 5;
+        flex: 100%;
+        width: 100%;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background-color: #fcaeb4;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .auth-links {
+        width: 100%;
+        margin-top: 10px;
+        order: 6;
+        text-align: center;
+      }
+    }
+
+    /* About content */
+    .about-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgb(252 174 180 / 0.4);
+    }
+
+    .about-container h1 {
+      color: #e06673;
+      margin-bottom: 20px;
+    }
+
+    .about-container p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    footer {
+      background-color: #fcaeb4;
+      color: white;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    footer .col {
+      flex: 1 1 300px;
+      margin: 10px;
+    }
+
+    footer .col h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    footer .col p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer .icon i {
+      margin-right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Responsive footer */
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="burger" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="logo">BEAUTY BAR</div>
+
+    <nav>
+      <ul id="mainMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="collection.html">Our Collection</a></li>
+        <li><a href="mission.html">Mission & Vision</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="blog.html">Fragrance Blog</a></li>
+        <li><a href="faqs.html">FAQs</a></li>
+        <li><a href="profile.html">Cosmetics Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="about-container">
+      <h1>About Beauty Bar</h1>
+      <p>
+        Beauty Bar is dedicated to bringing you the finest selection of cosmetics and skincare products. Our mission is to empower everyone to feel confident and beautiful in their own skin. 
+      </p>
+      <p>
+        Founded in 2025, we have quickly grown into a trusted destination for beauty lovers who value quality, cruelty-free, and dermatologist-tested products. Our passionate team curates the best products from around the world and ensures you get only the best.
+      </p>
+      <p>
+        At Beauty Bar, your satisfaction and safety are our priority. We continually strive to innovate and expand our offerings to meet your needs.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="col">
+        <h4>Visit Us</h4>
+        <p>
+          <br>SNS BLDG, Samsonville Subdivision, Aurea, Mabalacat, Pampanga<br />
+           Email: jhelindasantiago@gmail.com<br>
+          Phone: 09859316014
+        </p>
+        </p>
+      </div>
+      <div class="col">
+        <h4>Follow Us</h4>
+        <div class="icon">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+      <div class="col">
+        <h4>Opening Hours</h4>
+        <p>
+          Mon - Fri: 10am - 8pm<br />
+          Sat - Sun: 11am - 6pm
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mainMenu').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>
